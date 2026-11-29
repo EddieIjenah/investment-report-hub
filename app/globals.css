@@ -1,19 +1,17 @@
 :root {
-  --bg: #f6f6f3;
+  --bg: #faf8f3;
   --card: #ffffff;
-  --ink: #1c2430;
-  --muted: #68707c;
-  --line: #e3e1da;
+  --ink: #202833;
+  --muted: #6f7681;
+  --line: #e8e3d8;
   --accent: #17557a;
-  --accent-soft: #e8f1f7;
+  --accent-soft: #e9f1f8;
   --amber: #b07d10;
-  --amber-bg: #fdf3e0;
+  --amber-bg: #fbf2da;
   --red: #b3372f;
   --red-bg: #fbeae8;
   --green: #1d7a4f;
-  --green-bg: #e6f4ec;
-  --badge: #7c3aed;
-  --badge-bg: #f1eafd;
+  --green-bg: #e5f3ea;
 }
 
 * {
@@ -47,13 +45,13 @@ a {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 20px 16px 48px;
+  padding: 18px 16px 48px;
   flex: 1;
 }
 
 /* ===== header ===== */
 .site-header {
-  background: var(--card);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
@@ -63,7 +61,7 @@ a {
 .header-inner {
   max-width: 960px;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -71,8 +69,8 @@ a {
 }
 
 .site-title {
-  font-weight: 700;
-  font-size: 17px;
+  font-weight: 800;
+  font-size: 20px;
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
@@ -83,54 +81,39 @@ a {
 }
 
 .nav-link {
-  font-size: 14px;
-  padding: 6px 12px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 50%;
   background: var(--card);
   color: var(--ink);
   cursor: pointer;
   font-family: inherit;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  white-space: nowrap;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .nav-link:hover {
   background: var(--accent-soft);
 }
 
+.nav-link.active {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent);
+}
+
 .nav-icon {
-  width: 17px;
-  height: 17px;
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
 }
 
-@media (max-width: 640px) {
-  .site-title {
-    font-size: 15px;
-    letter-spacing: 0;
-  }
-
-  .header-nav {
-    gap: 6px;
-  }
-
-  .nav-link {
-    padding: 8px;
-    border-radius: 50%;
-    gap: 0;
-  }
-
-  .nav-icon {
-    width: 18px;
-    height: 18px;
-  }
-
-  .nav-text {
-    display: none;
-  }
+.nav-text {
+  display: none;
 }
 
 /* ===== category / tag chips ===== */
@@ -156,13 +139,6 @@ a {
   white-space: nowrap;
 }
 
-.card-chips {
-  margin-top: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-}
-
 .company-chips {
   margin-top: 6px;
   display: flex;
@@ -171,50 +147,16 @@ a {
   align-items: center;
 }
 
-.company-panel {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 8px 16px 14px;
-  display: flex;
-  flex-direction: column;
-}
-
-.company-panel-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--line);
-}
-
-.company-panel-item:last-child {
-  border-bottom: none;
-}
-
-.company-panel-name {
-  font-weight: 600;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 6px;
-}
-
-.company-panel-ticker {
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 13px;
-  margin-left: 8px;
-}
-
+/* ===== score pill ===== */
 .score-chip {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 6px 14px;
   border-radius: 999px;
   background: var(--accent-soft);
   color: var(--accent);
   white-space: nowrap;
+  display: inline-block;
 }
 
 .verdict-様子見 {
@@ -232,6 +174,44 @@ a {
   color: var(--green);
 }
 
+/* ===== header company panel ===== */
+.company-panel {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 4px 16px 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.company-panel-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.company-panel-item:last-child {
+  border-bottom: none;
+}
+
+.company-panel-name {
+  font-weight: 700;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.company-panel-ticker {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+  margin-left: 2px;
+}
+
 /* ===== footer ===== */
 .site-footer {
   border-top: 1px solid var(--line);
@@ -246,95 +226,65 @@ a {
   font-size: 12px;
 }
 
-/* ===== home ===== */
+/* ===== home: company list ===== */
 .page-lead {
   color: var(--muted);
-  font-size: 14px;
-  margin: 4px 0 18px;
+  font-size: 13.5px;
+  margin: 2px 0 14px;
 }
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 14px;
+.company-list {
+  border-top: 1px solid var(--line);
 }
 
-.company-card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
+.company-row {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.company-card:hover {
-  border-color: var(--accent);
-}
-
-.card-head {
-  display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+  padding: 15px 2px;
+  border-bottom: 1px solid var(--line);
 }
 
-.card-name {
-  font-size: 17px;
+.company-row:hover {
+  background: var(--card);
+}
+
+.row-main {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.row-name-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+
+.row-name {
+  font-size: 18px;
   font-weight: 700;
 }
 
-.card-ticker {
+.row-ticker {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
-.card-score {
-  text-align: right;
-}
-
-.card-score-num {
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1;
-}
-
-.card-score-unit {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.card-oneliner {
-  font-size: 13px;
-  color: #3c4654;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card-metrics {
+.row-chips {
+  margin-top: 5px;
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
-  font-size: 13px;
-  color: var(--muted);
-  border-top: 1px solid var(--line);
-  padding-top: 10px;
-  margin-top: auto;
-}
-
-.card-metrics b {
-  color: var(--ink);
-  font-weight: 700;
+  gap: 4px;
 }
 
 /* ===== company page ===== */
 .company-head {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 16px;
   padding: 18px 16px;
   margin-bottom: 16px;
 }
@@ -367,6 +317,11 @@ a {
   line-height: 1;
 }
 
+.card-score-unit {
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .oneliner {
   margin-top: 10px;
   font-size: 14px;
@@ -376,8 +331,8 @@ a {
 .section {
   background: var(--card);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 16px;
+  border-radius: 16px;
+  padding: 18px 16px;
   margin-bottom: 16px;
 }
 
@@ -401,9 +356,10 @@ a {
 }
 
 .tile {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 10px 12px;
+  background: #fcfaf6;
+  border: 1px solid #ece5d8;
+  border-radius: 12px;
+  padding: 11px 12px;
   position: relative;
 }
 
@@ -437,7 +393,7 @@ a {
 
 .tile-value {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 800;
   margin-top: 2px;
 }
 
@@ -451,8 +407,8 @@ a {
   display: inline-block;
   font-size: 11px;
   font-weight: 700;
-  color: var(--badge);
-  background: var(--badge-bg);
+  color: var(--accent);
+  background: var(--accent-soft);
   border-radius: 999px;
   padding: 1px 8px;
   margin-top: 4px;
@@ -600,7 +556,7 @@ a {
 .segment-score-bar {
   width: 64px;
   height: 6px;
-  background: var(--line);
+  background: #eee9df;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -667,7 +623,7 @@ a {
 
 .score-bar {
   height: 6px;
-  background: var(--line);
+  background: #eee9df;
   border-radius: 3px;
   overflow: hidden;
 }
@@ -791,8 +747,8 @@ a {
 }
 
 .picker-chip.active {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-soft);
+  color: var(--accent);
   border-color: var(--accent);
   font-weight: 700;
 }
@@ -848,6 +804,12 @@ a {
     grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
   }
   .tile-value {
+    font-size: 17px;
+  }
+  .site-title {
+    font-size: 18px;
+  }
+  .row-name {
     font-size: 17px;
   }
 }

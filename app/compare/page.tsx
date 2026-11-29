@@ -132,6 +132,17 @@ export default async function ComparePage({
             </tr>
           </thead>
           <tbody>
+            <tr>
+              <th className="row-head">カテゴリ・テーマ</th>
+              <td>
+                <span className="cat-chip">{a.category}</span>
+                <span className="compare-note">{a.tags.join("・")}</span>
+              </td>
+              <td>
+                <span className="cat-chip">{b.category}</span>
+                <span className="compare-note">{b.tags.join("・")}</span>
+              </td>
+            </tr>
             {rows.map((r) => (
               <tr key={r.label}>
                 <th className="row-head">{r.label}</th>

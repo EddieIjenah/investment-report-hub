@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { COMPANIES } from "@/lib/companies";
 
@@ -38,6 +39,7 @@ function ListIcon() {
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="site-header">
@@ -46,20 +48,33 @@ export default function SiteHeader() {
           投資分析レポート
         </Link>
         <nav className="header-nav">
-          <Link href="/compare" className="nav-link" onClick={() => setOpen(false)} aria-label="2社比較">
+          <Link
+            href="/compare"
+            className={`nav-link${pathname === "/compare" ? " active" : ""}`}
+            onClick={() => setOpen(false)}
+            aria-label="2社比較"
+            title="2社比較"
+          >
             <CompareIcon />
             <span className="nav-text">2社比較</span>
           </Link>
-          <Link href="/guide" className="nav-link" onClick={() => setOpen(false)} aria-label="指標の見方">
+          <Link
+            href="/guide"
+            className={`nav-link${pathname === "/guide" ? " active" : ""}`}
+            onClick={() => setOpen(false)}
+            aria-label="指標の見方"
+            title="指標の見方"
+          >
             <GuideIcon />
             <span className="nav-text">指標の見方</span>
           </Link>
           <button
             type="button"
-            className="nav-link nav-button"
+            className={`nav-link nav-button${open ? " active" : ""}`}
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-label="企業一覧"
+            title="企業一覧"
           >
             <ListIcon />
             <span className="nav-text">企業一覧</span>

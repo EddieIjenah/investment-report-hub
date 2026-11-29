@@ -60,7 +60,7 @@ export function buildTiles(company: Company, pd: PriceData): Tile[] {
       key: "perForecast",
       label: "PER（予想）",
       value: `${perF.toFixed(1)}倍`,
-      note: `会社予想EPS ${company.epsForecast.toFixed(2)}円で計算`,
+      note: company.epsForecastNote ?? `会社予想EPS ${company.epsForecast.toFixed(2)}円で計算`,
       badge: badgeFor("per", perF),
       explanationKey: "per",
     });
@@ -131,6 +131,7 @@ export function buildTiles(company: Company, pd: PriceData): Tile[] {
     key: "roa",
     label: "ROA",
     value: company.roa == null ? "確認できず" : fmtPct(company.roa),
+    note: company.roaNote,
     badge: badgeFor("roa", company.roa),
     explanationKey: "roa",
   });
@@ -175,6 +176,7 @@ export function buildTiles(company: Company, pd: PriceData): Tile[] {
     key: "opMargin",
     label: company.opMarginLabel,
     value: company.opMargin == null ? "確認できず" : fmtPct(company.opMargin),
+    note: company.opMarginNote,
     badge: badgeFor("opMargin", company.opMargin),
     explanationKey: "opMargin",
   });

@@ -30,6 +30,7 @@ export interface Company {
   shares: number;
   sharesBasis: string;
   epsForecast: number | null; // null = 赤字等でPER算出不可
+  epsForecastNote?: string; // 省略時は「会社予想EPS …で計算」（HOYAは市場コンセンサス）
   epsActual: number; // パネル表示用の実績EPS
   epsActualForPer?: number; // PER（実績）の計算に使うEPS（フジクラはTTM）
   bps: number;
@@ -38,6 +39,7 @@ export interface Company {
   // 決算ベースの固定指標
   roe: number | null;
   roa: number | null;
+  roaNote?: string;
   equityRatio: number | null;
   equityNote?: string;
   overseasRatio: number | null;
@@ -45,6 +47,7 @@ export interface Company {
   revenueGrowth: number | null;
   opMargin: number | null;
   opMarginLabel: string; // 通常は「営業利益率」、ヤマハは「事業利益率」
+  opMarginNote?: string;
   payoutRatio: number | null;
   payoutLabel: string;
   payoutNote?: string;
@@ -159,6 +162,49 @@ export const COMPANIES: Company[] = [
     basisDate: "2026-11-27",
     fallback52: { high: 7930, low: 4366 },
     reportFile: "shinetsu.md",
+  },
+  {
+    slug: "hoya",
+    name: "HOYA",
+    shortName: "HOYA",
+    ticker: "7741",
+    score: 73,
+    verdict: "様子見",
+    oneLiner:
+      "収益性はハブ最高クラス（営業利益率30.1%・ROE 25.4%）。EUVマスクブランクスという「小さな池の大きな魚」が情報・通信の利益率54%を生み、還元も総還元100%水準。足を引っ張るのは株価で、PER約29倍・PBR約8倍は割高の極み。信越化学と同じ73点だが、中身は正反対（あちらは財務と還元、こちらは収益力）",
+    shares: 332541039,
+    sharesBasis: "自己株式を除く発行済株式数ベース（2026年9月末）",
+    epsForecast: 840.35,
+    epsForecastNote: "市場コンセンサスEPS 840.35円で計算（会社は利益予想を非開示）",
+    epsActual: 743.93,
+    epsActualForPer: 838, // TTM（ハブ掲載の実績PER 29.0倍の基準。2026/3期EPSベースでは32.7倍）
+    bps: 3041.71,
+    dividendForecast: 295,
+    dividendNote: "直近実績ベース（今期は中間160円のみ決定し、期末は未定）",
+    roe: 25.4,
+    roa: 25.9,
+    roaNote: "税引前利益ベース（純利益ベースの試算では約19.8%）",
+    equityRatio: 78.4,
+    overseasRatio: 79.6,
+    overseasNote: "販売仕向先ベース",
+    revenueGrowth: 9.4,
+    opMargin: 30.1,
+    opMarginLabel: "営業利益率",
+    opMarginNote: "会社指標「通常の営業活動からの利益」ベース",
+    payoutRatio: 39.7,
+    payoutLabel: "配当性向",
+    psr: null,
+    scoreBreakdown: breakdown([8, 10, 9, 8, 9, 3, 6, 7, 5, 8]),
+    segmentsTitle: "セグメント成績（2026年3月期）",
+    segmentsNote: "利益は税引前利益ベースです。その他セグメント（売上23億円）は僅少なため掲載対象外です。",
+    segments: [
+      { name: "情報・通信", score: 10, revenue: "3,548億円", profit: "1,923億円", margin: "54.2%", yoy: "+12.9%", comment: "半導体マスクブランクス（EUV用を含む）、フォトマスク、HDD用ガラス基板、映像関連。上期も売上が+23.1%と加速し、EUVブランクスは堅調、HDD基板は第2四半期単独で+32%。シンガポール新棟（約420億円）とベトナムのHDD基板新工場（Phase 1約500億円）への投資が進む" },
+      { name: "ライフケア", score: 8, revenue: "5,907億円", profit: "1,295億円", margin: "21.9%", yoy: "+43.3%", comment: "メガネレンズ、コンタクトレンズ、眼内レンズ、内視鏡など。メガネレンズは小児近視用レンズ「MiYOSMART」で中国が回復する一方、米国は軟調。内視鏡は事業譲渡を含む戦略的オプションの検討が始まった" },
+    ],
+    basisPrice: 24325,
+    basisDate: "2026-11-27",
+    fallback52: { high: 30400, low: 21575 },
+    reportFile: "hoya.md",
   },
   {
     slug: "ajinomoto",

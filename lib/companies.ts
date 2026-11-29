@@ -1,0 +1,332 @@
+// 投資分析ハブの基礎データ（決算ベースの確定値）
+// 出典: ~/workspace/research_notes/investment-hub-live/ の移行マニフェストと各社レポート
+// 株価で動く指標（株価・時価総額・PER・PBR・利回り・52週位置）は lib/prices.ts で再計算する
+
+export interface Segment {
+  name: string;
+  score: number | null;
+  revenue?: string;
+  profit?: string;
+  margin?: string;
+  yoy?: string; // 前年比（利益）
+  comment: string;
+}
+
+export interface ScoreItem {
+  label: string;
+  score: number;
+  comment?: string;
+}
+
+export interface Company {
+  slug: string;
+  name: string;
+  shortName: string;
+  ticker: string;
+  score: number;
+  verdict: "買い" | "様子見" | "買わない";
+  oneLiner: string;
+  // 再計算の入力値
+  shares: number;
+  sharesBasis: string;
+  epsForecast: number | null; // null = 赤字等でPER算出不可
+  epsActual: number; // パネル表示用の実績EPS
+  epsActualForPer?: number; // PER（実績）の計算に使うEPS（フジクラはTTM）
+  bps: number;
+  dividendForecast: number; // 利回り計算用（円）。0 = 無配
+  dividendNote?: string;
+  // 決算ベースの固定指標
+  roe: number | null;
+  roa: number | null;
+  equityRatio: number | null;
+  equityNote?: string;
+  overseasRatio: number | null;
+  revenueGrowth: number | null;
+  opMargin: number | null;
+  opMarginLabel: string; // 通常は「営業利益率」、ヤマハは「事業利益率」
+  payoutRatio: number | null;
+  payoutLabel: string;
+  payoutNote?: string;
+  psr: number | null; // 楽天のみ
+  scoreBreakdown: ScoreItem[];
+  segments: Segment[];
+  segmentsTitle: string;
+  segmentsNote?: string;
+  // 株価取得に失敗したときのフォールバック（レポート基準値）
+  basisPrice: number;
+  basisDate: string; // YYYY-MM-DD
+  fallback52?: { high: number; low: number };
+  reportFile: string;
+}
+
+const SCORE_LABELS = [
+  "成長性",
+  "収益性",
+  "財務健全性",
+  "業績モメンタム",
+  "株主還元",
+  "バリュエーション",
+  "株価の位置",
+  "事業・IPの分散",
+  "リスク・ガバナンス",
+  "将来性・戦略",
+] as const;
+
+function breakdown(scores: number[], comments?: (string | undefined)[]): ScoreItem[] {
+  return SCORE_LABELS.map((label, i) => ({
+    label,
+    score: scores[i],
+    comment: comments?.[i],
+  }));
+}
+
+export const COMPANIES: Company[] = [
+  {
+    slug: "fujikura",
+    name: "フジクラ",
+    shortName: "フジクラ",
+    ticker: "5803",
+    score: 69,
+    verdict: "様子見",
+    oneLiner:
+      "業績は歴史的な急拡大で指標上は割安だが、利益の9割超がDC向け光事業に集中し、その持続性を巡る見方が真っ二つに割れている。株価は高値から72%下落して安値圏だが、需給の重さも残る",
+    shares: 1775180526,
+    sharesBasis: "発行済株式数ベース",
+    epsForecast: 196.86,
+    epsActual: 94.93,
+    epsActualForPer: 163.24, // TTM（ハブ掲載の実績PER 13.5倍の基準）
+    bps: 418.63,
+    dividendForecast: 80,
+    roe: 32.5,
+    roa: 22.2,
+    equityRatio: 59.2,
+    overseasRatio: 79.6,
+    revenueGrowth: 20.7,
+    opMargin: 16.0,
+    opMarginLabel: "営業利益率",
+    payoutRatio: 39.5,
+    payoutLabel: "配当性向",
+    psr: null,
+    scoreBreakdown: breakdown(
+      [9, 9, 9, 8, 7, 7, 5, 3, 4, 8],
+      [
+        "上期売上+55.2%・営業利益+160.6%、通期予想も売上+49.5%。歴史的な急拡大",
+        "営業利益率16.0%→上期27.1%、ROE32.5%。情報通信の利益率は上期37.4%と突出",
+        "自己資本比率59.2%、ネットキャッシュ、営業CF潤沢。関税引当金136億円は軽微",
+        "5か月で営業利益予想を2,110億→4,290億円へ3度上方修正。ただし11月は為替要因で小幅下方修正も",
+        "配当性向40%目安を明記、今期配当は38円→80円へ増額、利回り3.64%。自社株買いはなし",
+        "予想PER11.2倍は割安に見えるが急増益予想が前提。PBR5.25倍は依然高い",
+        "52週安値圏（位置約3%）だが、1か月で-46.5%の下落途上。信用倍率28.77倍と需給の偏りが重い",
+        "営業利益の92.6%（上期）が情報通信に集中。実質的にDC向け光事業の単一エンジン",
+        "2018-19年の品質検査不正の過去、関税引当金、長期契約のない単一ハイパースケーラー要因、アナリスト見解の極端な分散",
+        "28中計目標を今期予想が既に超過、日米最大3,000億円の増産投資、光ファイバ不足は2028年までとの外部見通し。一方で野村は2028年3月期の減益を予想",
+      ]
+    ),
+    segmentsTitle: "セグメント成績（2026年3月期）",
+    segments: [
+      { name: "情報通信", score: 9, revenue: "6,530億円", profit: "1,527億円", margin: "23.4%", yoy: "+65.7%", comment: "全社営業利益の80.9%。DC向けSWR®/WTC®が牽引" },
+      { name: "エネルギー", score: 7, revenue: "1,570億円", profit: "189億円", margin: "12.1%", yoy: "+58.6%", comment: "電力向けが堅調" },
+      { name: "不動産", score: 6, revenue: "110億円", profit: "50億円", margin: "44.9%", yoy: "+2.1%", comment: "小規模だが高収益で安定" },
+      { name: "エレクトロニクス", score: 4, revenue: "1,723億円", profit: "77億円", margin: "4.4%", yoy: "-66.5%", comment: "大幅減益" },
+      { name: "自動車", score: 3, revenue: "1,794億円", profit: "68億円", margin: "3.8%", yoy: "+17.0%", comment: "上期は利益率1.7%まで悪化、銅価の売価転嫁が課題" },
+    ],
+    basisPrice: 2199.5,
+    basisDate: "2026-11-27",
+    fallback52: { high: 7933, low: 2014.5 },
+    reportFile: "fujikura.md",
+  },
+  {
+    slug: "sanrio",
+    name: "サンリオ",
+    shortName: "サンリオ",
+    ticker: "8136",
+    score: 69,
+    verdict: "様子見",
+    oneLiner:
+      "ライセンス好調で過去最高益、ROE41.6%と収益性は突出する。ただしQ2はコンセンサス未達で通期予想は据え置き、ガバナンス面の傷も残る",
+    shares: 1231300000,
+    sharesBasis: "発行済株式数ベース（株式分割調整後）",
+    epsForecast: 52.62,
+    epsActual: 45.33,
+    bps: 128,
+    dividendForecast: 16,
+    roe: 41.6,
+    roa: 36.3,
+    equityRatio: 66.4,
+    overseasRatio: 41.5,
+    revenueGrowth: 33.9,
+    opMargin: 40.1,
+    opMarginLabel: "営業利益率",
+    payoutRatio: 30.4,
+    payoutLabel: "配当性向",
+    psr: null,
+    scoreBreakdown: breakdown([9, 10, 8, 5, 7, 7, 6, 5, 4, 8]),
+    segmentsTitle: "事業別成績（2026年3月期）",
+    segmentsNote: "サンリオは事業別の利益を開示していないため、売上のみ表示しています。",
+    segments: [
+      { name: "ライセンス", score: 9, revenue: "964億円", comment: "ロイヤリティ売上で全体の約半分を占める収益の柱。国内外で採用が拡大" },
+      { name: "物販", score: 7, revenue: "976億円", comment: "店舗網を拡大し、大型店・新店が寄与" },
+      { name: "テーマパーク", score: 5, revenue: "177億円", comment: "ピューロランドは来場好調。ハーモニーランドは地震・天候の影響を受けた" },
+    ],
+    basisPrice: 1037,
+    basisDate: "2026-11-26",
+    reportFile: "sanrio.md",
+  },
+  {
+    slug: "bandai",
+    name: "バンダイナムコホールディングス",
+    shortName: "バンダイナムコ",
+    ticker: "7832",
+    score: 68,
+    verdict: "様子見",
+    oneLiner:
+      "トイホビー主導で過去最高業績が続く一方、株価は大きく上昇してバリュエーションは高め。中計の課題は海外売上高比率の拡大",
+    shares: 641500000,
+    sharesBasis: "発行済株式数ベース",
+    epsForecast: 252.54,
+    epsActual: 217.49,
+    bps: 1458,
+    dividendForecast: 73,
+    dividendNote: "前期実績ベース（今期の年間配当は未定）",
+    roe: 17.0,
+    roa: 17.6,
+    equityRatio: 72.3,
+    overseasRatio: 42,
+    revenueGrowth: 8.6,
+    opMargin: 14.1,
+    opMarginLabel: "営業利益率",
+    payoutRatio: 51.0,
+    payoutLabel: "配当性向・総還元性向",
+    payoutNote: "総還元性向（配当性向は33.6%）",
+    psr: null,
+    scoreBreakdown: breakdown([7, 7, 9, 9, 8, 4, 4, 6, 7, 7]),
+    segmentsTitle: "セグメント成績（2026年3月期）",
+    segments: [
+      { name: "トイホビー", score: 9, revenue: "6,740億円", profit: "1,269億円", margin: "18.8%", yoy: "+24.2%", comment: "ガンプラ・カード・一番くじ等が牽引し過去最高を更新" },
+      { name: "デジタル", score: 5, revenue: "4,766億円", profit: "567億円", margin: "11.9%", yoy: "-17.3%", comment: "大型新作の反動と新作初期費用で減益" },
+      { name: "映像音楽", score: 4, revenue: "955億円", profit: "122億円", margin: "12.8%", yoy: "+3.4%", comment: "『機動戦士Gundam GQuuuuuuX』等が貢献" },
+      { name: "アミューズメント", score: 5, revenue: "1,527億円", profit: "101億円", margin: "6.6%", yoy: "+19.8%", comment: "施設運営が好調。国内既存店売上は前年比+10%前後" },
+    ],
+    basisPrice: 7405,
+    basisDate: "2026-11-26",
+    reportFile: "bandai.md",
+  },
+  {
+    slug: "nintendo",
+    name: "任天堂",
+    shortName: "任天堂",
+    ticker: "7974",
+    score: 64,
+    verdict: "様子見",
+    oneLiner:
+      "Switch 2が牽引して過去最高売上。財務は盤石だが会社予想はコンセンサスを大きく下回り、部材コストと値上げ後の需要が焦点",
+    shares: 1166700000,
+    sharesBasis: "自己株式を除く発行済株式数ベース",
+    epsForecast: 268.9,
+    epsActual: 364.51,
+    bps: 2587,
+    dividendForecast: 162,
+    roe: 14.9,
+    roa: 15.1,
+    equityRatio: 77.6,
+    overseasRatio: 76.9,
+    revenueGrowth: 98.6,
+    opMargin: 15.6,
+    opMarginLabel: "営業利益率",
+    payoutRatio: 60.1,
+    payoutLabel: "配当性向",
+    psr: null,
+    scoreBreakdown: breakdown([6, 7, 10, 6, 7, 6, 6, 4, 5, 7]),
+    segmentsTitle: "製品カテゴリー別（2026年3月期）",
+    segmentsNote: "任天堂は単一セグメントのため、製品カテゴリー別の参考表示です。",
+    segments: [
+      { name: "ハードウェア（Switch 2）", score: 6, revenue: "1,986万台", comment: "2025年6月発売。初年度の販売台数は期初予想を超過" },
+      { name: "ソフトウェア", score: 7, revenue: "4,871万本", comment: "Switch 2ソフトの販売本数。デジタル売上高は4,076億円" },
+      { name: "IP関連等", score: 8, revenue: "735億円", yoy: "-9.7%", comment: "映画関連収入は減少も、IPに触れる人口の拡大が狙い" },
+    ],
+    basisPrice: 9082,
+    basisDate: "2026-11-26",
+    reportFile: "nintendo.md",
+  },
+  {
+    slug: "yamaha",
+    name: "ヤマハ",
+    shortName: "ヤマハ",
+    ticker: "7951",
+    score: 58,
+    verdict: "様子見",
+    oneLiner:
+      "財務は盤石で還元も厚く、上期は回復して上方修正も出た。ただROE5.1%は資本コスト以下で、中国ピアノの構造的な縮小と株価の高値圏が重い",
+    shares: 439896956,
+    sharesBasis: "自己株式を除く発行済株式数ベース",
+    epsForecast: 70.47,
+    epsActual: 52.7,
+    bps: 1087.41,
+    dividendForecast: 26,
+    roe: 5.1,
+    roa: 3.8,
+    equityRatio: 77.5,
+    overseasRatio: 76.0,
+    revenueGrowth: 0.7,
+    opMargin: 6.9,
+    opMarginLabel: "事業利益率",
+    payoutRatio: 112,
+    payoutLabel: "配当性向・総還元性向",
+    payoutNote: "総還元性向（配当性向は49.3%）",
+    psr: null,
+    scoreBreakdown: breakdown([5, 4, 9, 7, 8, 6, 3, 6, 5, 5]),
+    segmentsTitle: "セグメント成績（2026年3月期）",
+    segments: [
+      { name: "楽器", score: 7, revenue: "3,049億円", profit: "212億円", margin: "7.0%", yoy: "-3.9%", comment: "上期は売上+13.6%・利益+99.8%と回復" },
+      { name: "音響機器", score: 6, revenue: "1,424億円", profit: "108億円", margin: "7.6%", yoy: "-25.0%", comment: "上期は増収増益に転じた" },
+      { name: "その他", score: 3, revenue: "180億円", profit: "-1億円", margin: "-0.6%", comment: "小規模で収益への貢献は限定的" },
+    ],
+    basisPrice: 1404.5,
+    basisDate: "2026-11-26",
+    fallback52: { high: 1432, low: 1018.5 },
+    reportFile: "yamaha.md",
+  },
+  {
+    slug: "rakuten",
+    name: "楽天グループ",
+    shortName: "楽天",
+    ticker: "4755",
+    score: 53,
+    verdict: "買わない",
+    oneLiner:
+      "営業利益の改善は本物だが、7期連続の最終赤字・無配・投機的格付けに、証券の情報漏えいが重なった。モバイル黒字化の時期が見えるまで手を出しにくい",
+    shares: 2186075300,
+    sharesBasis: "発行済株式数ベース",
+    epsForecast: null,
+    epsActual: -82.24,
+    bps: 348.42,
+    dividendForecast: 0,
+    roe: -18.5,
+    roa: null,
+    equityRatio: 4.7,
+    equityNote: "金融含みで単純比較不可",
+    overseasRatio: null,
+    revenueGrowth: 9.5,
+    opMargin: 0.6,
+    opMarginLabel: "営業利益率",
+    payoutRatio: null,
+    payoutLabel: "配当性向",
+    psr: 0.47,
+    scoreBreakdown: breakdown([7, 5, 4, 6, 2, 7, 5, 7, 3, 7]),
+    segmentsTitle: "セグメント成績（2025年12月期）",
+    segmentsNote: "セグメント利益はNon-GAAP営業利益です。",
+    segments: [
+      { name: "インターネットサービス", score: 6, revenue: "1兆3,697億円", profit: "889億円", margin: "6.5%", yoy: "+4.5%", comment: "国内ECの取扱高は6兆3,452億円に拡大" },
+      { name: "フィンテック", score: 9, revenue: "9,759億円", profit: "1,999億円", margin: "20.5%", yoy: "+30.3%", comment: "カード・銀行・証券が揃って成長するグループの稼ぎ頭" },
+      { name: "モバイル", score: 4, revenue: "4,828億円", profit: "-1,618億円", margin: "-33.5%", comment: "回線数は1,105万まで拡大し、損失は縮小傾向" },
+    ],
+    basisPrice: 531.1,
+    basisDate: "2026-11-26",
+    fallback52: { high: 1058.5, low: 525.9 },
+    reportFile: "rakuten.md",
+  },
+];
+
+export function getCompany(slug: string): Company | undefined {
+  return COMPANIES.find((c) => c.slug === slug);
+}

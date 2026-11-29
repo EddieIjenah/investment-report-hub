@@ -10,7 +10,7 @@ type Indicator = {
   sub?: string;
   formula: string;
   catchphrase: string;
-  desc: string;
+  desc: ReactNode;
   bench: string;
   example: ReactNode;
 };
@@ -73,7 +73,12 @@ const GROUPS: Group[] = [
         sub: "自己資本利益率",
         formula: "純利益 ÷ 自己資本",
         catchphrase: "「株主のお金、どれだけ働かせてる？」",
-        desc: "株主から預かったお金で、どれだけ効率よく利益を生んだか。効率の良さを見る代表指標。借金を増やしても上がるので、自己資本比率とセットで見る。",
+        desc: (
+          <>
+            株主から預かったお金で、どれだけ効率よく利益を生んだか。効率の良さを見る代表指標。借金を増やしても上がるので、
+            <span className="guide-hl">自己資本比率</span>とセットで見る。
+          </>
+        ),
         bench: "目安：8%で合格／15%以上で優秀",
         example: (
           <>
@@ -86,7 +91,13 @@ const GROUPS: Group[] = [
         sub: "総資産利益率",
         formula: "利益 ÷ 総資産",
         catchphrase: "「会社の全財産で、どれだけ稼げてる？」",
-        desc: "借金も含めた会社全体の資産でどれだけ稼いだか。ROEより「実力」に近い数字で、資産の重い会社（工場・店舗）ほど低く出やすい。",
+        desc: (
+          <>
+            借金も含めた会社全体の資産でどれだけ稼いだか。
+            <span className="guide-hl">ROE</span>
+            より「実力」に近い数字で、資産の重い会社（工場・店舗）ほど低く出やすい。
+          </>
+        ),
         bench: "目安：5%以上で優秀",
         example: (
           <>
@@ -226,7 +237,7 @@ export default function GuidePage() {
               <div className="guide-item" key={it.name}>
                 <div className="guide-head">
                   <span className="guide-name">
-                    {it.name}
+                    <span className="guide-hl">{it.name}</span>
                     {it.sub && <span className="guide-name-sub">{it.sub}</span>}
                   </span>
                   <span className="guide-formula">{it.formula}</span>

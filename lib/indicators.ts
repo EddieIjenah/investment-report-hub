@@ -158,7 +158,7 @@ export function buildTiles(company: Company, pd: PriceData): Tile[] {
     key: "overseas",
     label: "海外売上高比率",
     value: company.overseasRatio == null ? "確認できず" : fmtPct(company.overseasRatio),
-    note: company.overseasRatio == null ? undefined : "顧客所在地ベース",
+    note: company.overseasRatio == null ? undefined : company.overseasNote ?? "顧客所在地ベース",
     badge: badgeFor("overseas", company.overseasRatio),
     explanationKey: "overseas",
   });

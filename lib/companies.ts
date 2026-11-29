@@ -41,6 +41,7 @@ export interface Company {
   equityRatio: number | null;
   equityNote?: string;
   overseasRatio: number | null;
+  overseasNote?: string; // 省略時は「顧客所在地ベース」（味の素は所在地ベース）
   revenueGrowth: number | null;
   opMargin: number | null;
   opMarginLabel: string; // 通常は「営業利益率」、ヤマハは「事業利益率」
@@ -118,6 +119,46 @@ export const COMPANIES: Company[] = [
     basisDate: "2026-11-27",
     fallback52: { high: 41990, low: 18270 },
     reportFile: "advantest.md",
+  },
+  {
+    slug: "ajinomoto",
+    name: "味の素",
+    shortName: "味の素",
+    ticker: "2802",
+    score: 70,
+    verdict: "様子見",
+    oneLiner:
+      "食品の安定基盤の上に、半導体材料ABFという強烈な成長エンジンを持つ会社に変貌しつつある。還元は手厚く（800億円の自社株買いを完了、配当は6期連続増配見通し）、通期予想も2度の上方修正。ただし予想PER29倍・PBR5.1倍は食品会社としては異例の高さで、ABFの成長が前提の株価。11月に急落して高値から35%下げたが、それでも「買い」には届かない70点",
+    shares: 951315677,
+    sharesBasis: "自己株式を除く発行済株式数ベース（2026年9月末）",
+    epsForecast: 141.78,
+    epsActual: 138.36,
+    epsActualForPer: 164.8, // TTM（ハブ掲載の実績PER 25.0倍の基準。2026/3期EPSベースでは29.7倍）
+    bps: 804,
+    dividendForecast: 52,
+    roe: 17.7,
+    roa: 10.3,
+    equityRatio: 42.5,
+    overseasRatio: 63.9,
+    overseasNote: "所在地ベース（仕向地別の開示なし）",
+    revenueGrowth: 3.5,
+    opMargin: 11.4,
+    opMarginLabel: "事業利益率",
+    payoutRatio: 34.7,
+    payoutLabel: "配当性向",
+    psr: null,
+    scoreBreakdown: breakdown([7, 8, 8, 8, 9, 4, 6, 7, 5, 8]),
+    segmentsTitle: "セグメント成績（2026年3月期）",
+    segmentsNote: "利益はIFRSの事業利益ベースです。電子材料ABFはヘルスケア等に含まれます。",
+    segments: [
+      { name: "調味料・食品", score: 8, revenue: "9,369億円", profit: "1,430億円", margin: "15.3%", comment: "国内外の調味料と加工食品の安定した稼ぎ頭" },
+      { name: "ヘルスケア等", score: 9, revenue: "3,415億円", profit: "662億円", margin: "19.4%", comment: "アミノサイエンスの中核。電子材料ABFが牽引役で、今期予想ではABF（売上1,330億円・事業利益765億円）が全社事業利益の約36%を占める見通し" },
+      { name: "冷凍食品", score: 3, revenue: "2,903億円", profit: "85億円", margin: "2.9%", comment: "北米のリコールからの回復の遅れと低採算が課題。上期は事業利益が前年比-54%と苦戦" },
+    ],
+    basisPrice: 4116,
+    basisDate: "2026-11-27",
+    fallback52: { high: 6340, low: 3270 },
+    reportFile: "ajinomoto.md",
   },
   {
     slug: "fujikura",

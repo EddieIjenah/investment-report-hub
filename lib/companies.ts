@@ -23,6 +23,8 @@ export interface Company {
   name: string;
   shortName: string;
   ticker: string;
+  category: string;
+  tags: string[];
   score: number;
   verdict: "買い" | "様子見" | "買わない";
   oneLiner: string;
@@ -90,6 +92,8 @@ export const COMPANIES: Company[] = [
     name: "アドバンテスト",
     shortName: "アドバンテスト",
     ticker: "6857",
+    category: "半導体製造装置",
+    tags: ["AI半導体", "テスト装置"],
     score: 75,
     verdict: "買い",
     oneLiner:
@@ -128,6 +132,8 @@ export const COMPANIES: Company[] = [
     name: "信越化学工業",
     shortName: "信越化学",
     ticker: "4063",
+    category: "化学・素材",
+    tags: ["半導体シリコン", "塩ビ"],
     score: 73,
     verdict: "様子見",
     oneLiner:
@@ -168,6 +174,8 @@ export const COMPANIES: Company[] = [
     name: "HOYA",
     shortName: "HOYA",
     ticker: "7741",
+    category: "精密・光学",
+    tags: ["半導体材料", "メガネレンズ", "医療"],
     score: 73,
     verdict: "様子見",
     oneLiner:
@@ -211,6 +219,8 @@ export const COMPANIES: Company[] = [
     name: "東京エレクトロン",
     shortName: "東京エレクトロン",
     ticker: "8035",
+    category: "半導体製造装置",
+    tags: ["AI半導体", "前工程装置"],
     score: 72,
     verdict: "様子見",
     oneLiner:
@@ -250,6 +260,8 @@ export const COMPANIES: Company[] = [
     name: "カプコン",
     shortName: "カプコン",
     ticker: "9697",
+    category: "ゲーム・IP",
+    tags: ["ゲームソフト", "IP"],
     score: 66,
     verdict: "様子見",
     oneLiner:
@@ -291,6 +303,8 @@ export const COMPANIES: Company[] = [
     name: "味の素",
     shortName: "味の素",
     ticker: "2802",
+    category: "食品",
+    tags: ["調味料・食品", "半導体材料"],
     score: 70,
     verdict: "様子見",
     oneLiner:
@@ -331,6 +345,8 @@ export const COMPANIES: Company[] = [
     name: "フジクラ",
     shortName: "フジクラ",
     ticker: "5803",
+    category: "電線・光通信",
+    tags: ["データセンター", "光ファイバ"],
     score: 69,
     verdict: "様子見",
     oneLiner:
@@ -385,6 +401,8 @@ export const COMPANIES: Company[] = [
     name: "サンリオ",
     shortName: "サンリオ",
     ticker: "8136",
+    category: "IP・キャラクター",
+    tags: ["ライセンス", "キャラクター"],
     score: 69,
     verdict: "様子見",
     oneLiner:
@@ -422,6 +440,8 @@ export const COMPANIES: Company[] = [
     name: "ノリタケ",
     shortName: "ノリタケ",
     ticker: "5331",
+    category: "素材・セラミックス",
+    tags: ["電子部品材料", "食器"],
     score: 69,
     verdict: "様子見",
     oneLiner:
@@ -464,6 +484,8 @@ export const COMPANIES: Company[] = [
     name: "バンダイナムコホールディングス",
     shortName: "バンダイナムコ",
     ticker: "7832",
+    category: "ゲーム・IP",
+    tags: ["ゲーム", "玩具・ホビー"],
     score: 68,
     verdict: "様子見",
     oneLiner:
@@ -503,6 +525,8 @@ export const COMPANIES: Company[] = [
     name: "任天堂",
     shortName: "任天堂",
     ticker: "7974",
+    category: "ゲーム・IP",
+    tags: ["ゲーム機", "IP"],
     score: 64,
     verdict: "様子見",
     oneLiner:
@@ -540,6 +564,8 @@ export const COMPANIES: Company[] = [
     name: "古河電工",
     shortName: "古河電工",
     ticker: "5801",
+    category: "電線・光通信",
+    tags: ["データセンター", "光ファイバ"],
     score: 63,
     verdict: "様子見",
     oneLiner:
@@ -582,6 +608,8 @@ export const COMPANIES: Company[] = [
     name: "ヤマハ",
     shortName: "ヤマハ",
     ticker: "7951",
+    category: "楽器・音響",
+    tags: ["楽器", "音響機器"],
     score: 58,
     verdict: "様子見",
     oneLiner:
@@ -620,6 +648,8 @@ export const COMPANIES: Company[] = [
     name: "綜研化学",
     shortName: "綜研化学",
     ticker: "4972",
+    category: "化学・素材",
+    tags: ["粘着剤", "電子材料"],
     score: 56,
     verdict: "様子見",
     oneLiner:
@@ -659,6 +689,8 @@ export const COMPANIES: Company[] = [
     name: "楽天グループ",
     shortName: "楽天",
     ticker: "4755",
+    category: "EC・金融・通信",
+    tags: ["EC", "金融", "モバイル"],
     score: 53,
     verdict: "買わない",
     oneLiner:

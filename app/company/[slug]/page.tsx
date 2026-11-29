@@ -38,6 +38,14 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
           <div>
             <h1 className="company-name">{company.name}</h1>
             <div className="company-meta">東証プライム {company.ticker}</div>
+            <div className="company-chips">
+              <span className="cat-chip">{company.category}</span>
+              {company.tags.map((t) => (
+                <span className="tag-chip" key={t}>
+                  {t}
+                </span>
+              ))}
+            </div>
           </div>
           <div className="big-score">
             <div>

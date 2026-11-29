@@ -28,6 +28,9 @@ export default async function Home() {
               <div>
                 <div className="card-name">{c.shortName}</div>
                 <div className="card-ticker">東証 {c.ticker}</div>
+                <div className="card-chips">
+                  <span className="cat-chip">{c.category}</span>
+                </div>
               </div>
               <div className="card-score">
                 <div>

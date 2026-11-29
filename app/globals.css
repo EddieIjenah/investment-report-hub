@@ -74,6 +74,7 @@ a {
   font-weight: 700;
   font-size: 17px;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .header-nav {
@@ -90,10 +91,84 @@ a {
   color: var(--ink);
   cursor: pointer;
   font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
 }
 
 .nav-link:hover {
   background: var(--accent-soft);
+}
+
+.nav-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .site-title {
+    font-size: 15px;
+    letter-spacing: 0;
+  }
+
+  .header-nav {
+    gap: 6px;
+  }
+
+  .nav-link {
+    padding: 8px;
+    border-radius: 50%;
+    gap: 0;
+  }
+
+  .nav-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .nav-text {
+    display: none;
+  }
+}
+
+/* ===== category / tag chips ===== */
+.cat-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.tag-chip {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+
+.card-chips {
+  margin-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.company-chips {
+  margin-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
 }
 
 .company-panel {
@@ -119,6 +194,10 @@ a {
 .company-panel-name {
   font-weight: 600;
   font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
 }
 
 .company-panel-ticker {

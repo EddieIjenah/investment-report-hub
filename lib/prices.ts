@@ -1,6 +1,10 @@
 // Yahoo!ファイナンスのチャートAPIから週次株価を取得する（サーバー側のみ）
 // 取得結果は Next.js の fetch キャッシュで1時間保持する（revalidate: 3600）
+// キャッシュにはタグ "stock-prices" を付け、プル・トゥ・リフレッシュ時は
+// /api/refresh から revalidateTag で即時無効化して最新株価を取り直す
 // 取得に失敗した場合は、レポート基準値（フォールバック）を返す。株価を推測で作ることはしない
+
+export const STOCK_PRICES_TAG = "stock-prices";
 
 import type { Company } from "./companies";
 
@@ -51,7 +55,7 @@ async function fetchChart(ticker: string): Promise<ChartResult | null> {
           "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
         },
-        next: { revalidate: 3600 },
+        next: { revalidate: 3600, tags: [STOCK_PRICES_TAG] },
       });
       if (!res.ok) continue;
       const json = await res.json();

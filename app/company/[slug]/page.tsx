@@ -148,6 +148,42 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
       </section>
 
       <section className="section">
+        <h2 className="section-title">アナリスト予想（みんかぶ）</h2>
+        {company.analyst ? (
+          <>
+            <div className="analyst-main">
+              <span className={`score-chip analyst-chip-${company.analyst.rating}`}>
+                {company.analyst.rating}
+              </span>
+              <span className="analyst-target">
+                平均目標株価 <b>{company.analyst.targetPrice.toLocaleString("ja-JP")}円</b>
+              </span>
+              <span
+                className={company.analyst.upsidePct >= 0 ? "analyst-up" : "analyst-down"}
+              >
+                現在値から{company.analyst.upsidePct >= 0 ? "+" : ""}
+                {company.analyst.upsidePct.toFixed(2)}%（
+                {company.analyst.upsidePct >= 0 ? "上昇" : "下落"}予想）
+              </span>
+            </div>
+            <p className="analyst-breakdown">
+              判断の内訳：強気買い {company.analyst.breakdown.strongBuy}人・買い{" "}
+              {company.analyst.breakdown.buy}人・中立 {company.analyst.breakdown.neutral}
+              人・売り {company.analyst.breakdown.sell}人・強気売り{" "}
+              {company.analyst.breakdown.strongSell}人
+            </p>
+            <p className="section-note">
+              出典：みんかぶ アナリスト予想（{company.analyst.date}時点）。目標株価は予想時点から1年後の株価予想で、乖離率はみんかぶの表示値です。
+            </p>
+          </>
+        ) : (
+          <p className="section-note">
+            みんかぶにアナリスト予想の掲載なし（アナリスト対象外のため、コンセンサスは公表されていません）。
+          </p>
+        )}
+      </section>
+
+      <section className="section">
         <h2 className="section-title">レポート本文</h2>
         <div className="report-body" dangerouslySetInnerHTML={{ __html: reportHtml }} />
       </section>

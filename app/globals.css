@@ -653,6 +653,63 @@ a {
   margin-top: 10px;
 }
 
+/* ===== analyst consensus ===== */
+.analyst-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.analyst-chip-強気買い {
+  background: var(--green-bg);
+  color: var(--green);
+}
+
+.analyst-chip-買い {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.analyst-chip-中立 {
+  background: var(--amber-bg);
+  color: var(--amber);
+}
+
+.analyst-chip-売り,
+.analyst-chip-強気売り {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.analyst-target {
+  font-size: 14.5px;
+}
+
+.analyst-target b {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.analyst-up {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.analyst-down {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.analyst-breakdown {
+  font-size: 13px;
+  color: #3c4654;
+  margin-top: 8px;
+}
+
 /* ===== scorecard ===== */
 .score-table {
   width: 100%;

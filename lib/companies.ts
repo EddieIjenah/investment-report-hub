@@ -18,6 +18,20 @@ export interface ScoreItem {
   comment?: string;
 }
 
+export interface AnalystConsensus {
+  date: string; // データ基準日（みんかぶ表示）
+  rating: "強気買い" | "買い" | "中立" | "売り" | "強気売り";
+  targetPrice: number; // アナリストの平均目標株価（円）
+  upsidePct: number; // 現在値からの乖離（%、みんかぶ表示値）
+  breakdown: {
+    strongBuy: number;
+    buy: number;
+    neutral: number;
+    sell: number;
+    strongSell: number;
+  };
+}
+
 export interface Company {
   slug: string;
   name: string;
@@ -54,6 +68,7 @@ export interface Company {
   payoutLabel: string;
   payoutNote?: string;
   psr: number | null; // 楽天のみ
+  analyst: AnalystConsensus | null; // みんかぶのアナリスト予想。null = 掲載なし
   scoreBreakdown: ScoreItem[];
   segments: Segment[];
   segmentsTitle: string;
@@ -125,6 +140,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 26585,
     basisDate: "2026-11-27",
     fallback52: { high: 41990, low: 18270 },
+    analyst: { date: "2026/11/30", rating: "強気買い", targetPrice: 45295, upsidePct: 63.93, breakdown: { strongBuy: 13, buy: 6, neutral: 2, sell: 0, strongSell: 0 } },
     reportFile: "advantest.md",
   },
   {
@@ -167,6 +183,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 5640,
     basisDate: "2026-11-27",
     fallback52: { high: 7930, low: 4366 },
+    analyst: { date: "2026/11/30", rating: "強気買い", targetPrice: 7475, upsidePct: 28.61, breakdown: { strongBuy: 11, buy: 3, neutral: 2, sell: 0, strongSell: 0 } },
     reportFile: "shinetsu.md",
   },
   {
@@ -212,6 +229,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 24325,
     basisDate: "2026-11-27",
     fallback52: { high: 30400, low: 21575 },
+    analyst: { date: "2026/11/30", rating: "強気買い", targetPrice: 30361, upsidePct: 23.79, breakdown: { strongBuy: 12, buy: 4, neutral: 2, sell: 0, strongSell: 0 } },
     reportFile: "hoya.md",
   },
   {
@@ -253,6 +271,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 8220,
     basisDate: "2026-11-27",
     fallback52: { high: 16252, low: 6012 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 14800, upsidePct: 76.14, breakdown: { strongBuy: 13, buy: 6, neutral: 4, sell: 0, strongSell: 0 } },
     reportFile: "tokyoelectron.md",
   },
   {
@@ -296,6 +315,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 4321,
     basisDate: "2026-11-27",
     fallback52: { high: 4769, low: 2736 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 4816, upsidePct: 10.48, breakdown: { strongBuy: 11, buy: 3, neutral: 4, sell: 0, strongSell: 0 } },
     reportFile: "capcom.md",
   },
   {
@@ -343,6 +363,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 8450,
     basisDate: "2026-11-27",
     fallback52: { high: 37567, low: 2866 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 33327, upsidePct: 265.82, breakdown: { strongBuy: 9, buy: 6, neutral: 0, sell: 1, strongSell: 0 } },
     reportFile: "kioxia.md",
   },
   {
@@ -388,6 +409,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 3200,
     basisDate: "2026-11-27",
     fallback52: { high: 4505, low: 2724 },
+    analyst: { date: "2026/11/30", rating: "中立", targetPrice: 3603, upsidePct: 14.19, breakdown: { strongBuy: 0, buy: 0, neutral: 2, sell: 0, strongSell: 0 } },
     reportFile: "okinawacellular.md",
   },
   {
@@ -430,6 +452,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 4116,
     basisDate: "2026-11-27",
     fallback52: { high: 6340, low: 3270 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 6043, upsidePct: 43.58, breakdown: { strongBuy: 6, buy: 5, neutral: 3, sell: 0, strongSell: 0 } },
     reportFile: "ajinomoto.md",
   },
   {
@@ -486,6 +509,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 2199.5,
     basisDate: "2026-11-27",
     fallback52: { high: 7933, low: 2014.5 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 6084, upsidePct: 161.85, breakdown: { strongBuy: 7, buy: 2, neutral: 4, sell: 0, strongSell: 0 } },
     reportFile: "fujikura.md",
   },
   {
@@ -525,6 +549,7 @@ export const COMPANIES: Company[] = [
     ],
     basisPrice: 1037,
     basisDate: "2026-11-26",
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 1518, upsidePct: 47.28, breakdown: { strongBuy: 7, buy: 5, neutral: 2, sell: 0, strongSell: 0 } },
     reportFile: "sanrio.md",
   },
   {
@@ -569,6 +594,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 2819,
     basisDate: "2026-11-27",
     fallback52: { high: 4635, low: 2658 },
+    analyst: { date: "2026/11/30", rating: "強気買い", targetPrice: 4200, upsidePct: 45.78, breakdown: { strongBuy: 2, buy: 0, neutral: 0, sell: 0, strongSell: 0 } },
     reportFile: "noritake.md",
   },
   {
@@ -610,6 +636,7 @@ export const COMPANIES: Company[] = [
     ],
     basisPrice: 7405,
     basisDate: "2026-11-26",
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 6730, upsidePct: -7.75, breakdown: { strongBuy: 8, buy: 3, neutral: 5, sell: 0, strongSell: 1 } },
     reportFile: "bandai.md",
   },
   {
@@ -649,6 +676,7 @@ export const COMPANIES: Company[] = [
     ],
     basisPrice: 9082,
     basisDate: "2026-11-26",
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 10007, upsidePct: 10.67, breakdown: { strongBuy: 15, buy: 3, neutral: 7, sell: 1, strongSell: 2 } },
     reportFile: "nintendo.md",
   },
   {
@@ -693,6 +721,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 1822,
     basisDate: "2026-11-27",
     fallback52: { high: 5824, low: 884 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 5294, upsidePct: 165.62, breakdown: { strongBuy: 5, buy: 4, neutral: 1, sell: 0, strongSell: 0 } },
     reportFile: "furukawa.md",
   },
   {
@@ -733,6 +762,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 1404.5,
     basisDate: "2026-11-26",
     fallback52: { high: 1432, low: 1018.5 },
+    analyst: { date: "2026/11/30", rating: "中立", targetPrice: 1334, upsidePct: -0.96, breakdown: { strongBuy: 1, buy: 1, neutral: 5, sell: 0, strongSell: 0 } },
     reportFile: "yamaha.md",
   },
   {
@@ -774,6 +804,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 5920,
     basisDate: "2026-11-27",
     fallback52: { high: 5940, low: 2400 },
+    analyst: null, // みんかぶにアナリスト予想の掲載なし（アナリスト対象外）
     reportFile: "soken.md",
   },
   {
@@ -815,6 +846,7 @@ export const COMPANIES: Company[] = [
     basisPrice: 531.1,
     basisDate: "2026-11-26",
     fallback52: { high: 1058.5, low: 525.9 },
+    analyst: { date: "2026/11/30", rating: "買い", targetPrice: 850, upsidePct: 57.36, breakdown: { strongBuy: 3, buy: 4, neutral: 7, sell: 0, strongSell: 0 } },
     reportFile: "rakuten.md",
   },
 ];

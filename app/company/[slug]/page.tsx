@@ -22,6 +22,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+function fmtScoreDate(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return `${y}年${m}月${d}日`;
+}
+
 export default async function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const company = getCompany(slug);
@@ -30,6 +35,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
   const pd = await getPriceData(company);
   const tiles = buildTiles(company, pd);
   const reportHtml = renderReport(company.reportFile);
+  // アナリスト予想の上昇率は、保持値（みんかぶ表示）ではなく平均目標株価 ÷ 最新終値 − 1 で再計算する（ランキングページと同一方式）
+  const analystUpside = company.analyst
+    ? (company.analyst.targetPrice / pd.price - 1) * 100
+    : null;
 
   return (
     <>
@@ -119,6 +128,9 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
 
       <section className="section">
         <h2 className="section-title">スコアカード（10項目・100点満点）</h2>
+        <p className="section-basis">
+          スコアは{fmtScoreDate(company.scoreDate)}時点の評価です（株価・PERなどは最新終値で再計算しています）。
+        </p>
         <table className="score-table">
           <tbody>
             {company.scoreBreakdown.map((item) => (
@@ -158,12 +170,10 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               <span className="analyst-target">
                 平均目標株価 <b>{company.analyst.targetPrice.toLocaleString("ja-JP")}円</b>
               </span>
-              <span
-                className={company.analyst.upsidePct >= 0 ? "analyst-up" : "analyst-down"}
-              >
-                現在値から{company.analyst.upsidePct >= 0 ? "+" : ""}
-                {company.analyst.upsidePct.toFixed(2)}%（
-                {company.analyst.upsidePct >= 0 ? "上昇" : "下落"}予想）
+              <span className={analystUpside! >= 0 ? "analyst-up" : "analyst-down"}>
+                現在値から{analystUpside! >= 0 ? "+" : ""}
+                {analystUpside!.toFixed(2)}%（
+                {analystUpside! >= 0 ? "上昇" : "下落"}予想）
               </span>
             </div>
             <p className="analyst-breakdown">
@@ -173,7 +183,7 @@ export default async function CompanyPage({ params }: { params: Promise<{ slug: 
               {company.analyst.breakdown.strongSell}人
             </p>
             <p className="section-note">
-              出典：みんかぶ アナリスト予想（{company.analyst.date}時点）。目標株価は予想時点から1年後の株価予想で、乖離率はみんかぶの表示値です。
+              出典：みんかぶ アナリスト予想（{company.analyst.date}時点）。目標株価は予想時点から1年後の株価予想で、現在値からの上昇率は平均目標株価と当ページの最新終値（{pd.date}終値）から計算しています。
             </p>
           </>
         ) : (

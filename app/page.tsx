@@ -7,7 +7,7 @@ export default function Home() {
   return (
     <>
       <p className="page-lead">
-        6社の投資分析レポートです。株価・時価総額・PER・PBR・配当利回り・52週位置は最新の終値から自動で再計算しています。スコアとレポート本文は決算ベースの確定値です。
+        {COMPANIES.length}社の投資分析レポートです。株価・時価総額・PER・PBR・配当利回り・52週位置は最新の終値から自動で再計算しています。スコアとレポート本文は決算ベースの確定値です。
       </p>
       <div className="company-list">
         {COMPANIES.map((c) => (

@@ -3,11 +3,11 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import PullToRefresh from "@/components/PullToRefresh";
+import { COMPANIES } from "@/lib/companies";
 
 export const metadata: Metadata = {
   title: "投資分析レポート",
-  description:
-    "上場企業6社の投資分析レポート。株価・時価総額・PER・PBR・配当利回り・52週位置は終値から自動で再計算し、スコアとレポート本文は決算ベースの確定値です。",
+  description: `上場企業${COMPANIES.length}社の投資分析レポート。株価・時価総額・PER・PBR・配当利回り・52週位置は終値から自動で再計算し、スコアとレポート本文は決算ベースの確定値です。`,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

@@ -94,6 +94,19 @@ export default async function ComparePage({
       : COMPANIES.find((c) => c.slug === "nintendo")!;
 
   const [pdA, pdB] = await Promise.all([getPriceData(a), getPriceData(b)]);
+  // スコア内訳は配列の並び順ではなく項目名（label）で照合する
+  const scoreMapB = new Map(b.scoreBreakdown.map((item) => [item.label, item]));
+  const scoreRows: { label: string; aScore?: number; bScore?: number }[] =
+    a.scoreBreakdown.map((item) => ({
+      label: item.label,
+      aScore: item.score,
+      bScore: scoreMapB.get(item.label)?.score,
+    }));
+  // B側にだけある項目を末尾に追加
+  b.scoreBreakdown.forEach((item) => {
+    if (!scoreRows.some((r) => r.label === item.label))
+      scoreRows.push({ label: item.label, bScore: item.score });
+  });
   const tilesA = buildTiles(a, pdA);
   const tilesB = buildTiles(b, pdB);
   const tileMapB = new Map(tilesB.map((t) => [t.key, t]));
@@ -199,11 +212,15 @@ export default async function ComparePage({
             </tr>
           </thead>
           <tbody>
-            {a.scoreBreakdown.map((item, i) => (
-              <tr key={item.label}>
-                <th className="row-head">{item.label}</th>
-                <td className="compare-value">{item.score}/10</td>
-                <td className="compare-value">{b.scoreBreakdown[i]?.score}/10</td>
+            {scoreRows.map((r) => (
+              <tr key={r.label}>
+                <th className="row-head">{r.label}</th>
+                <td className="compare-value">
+                  {r.aScore != null ? `${r.aScore}/10` : "―"}
+                </td>
+                <td className="compare-value">
+                  {r.bScore != null ? `${r.bScore}/10` : "―"}
+                </td>
               </tr>
             ))}
           </tbody>

@@ -86,15 +86,13 @@ export default async function RankingPage() {
                   {c.analyst!.rating}
                 </span>
               </span>
-            </span>
-            <span className="rank-values">
-              <span className={upside >= 0 ? "rank-upside up" : "rank-upside down"}>
-                {fmtPct(upside)}
-              </span>
               <span className="rank-prices">
                 目標株価 {c.analyst!.targetPrice.toLocaleString("ja-JP")}円 ／ 現在値{" "}
                 {fmtPrice(pd.price)}円（{pd.date}終値）
               </span>
+            </span>
+            <span className={upside >= 0 ? "rank-upside up" : "rank-upside down"}>
+              {fmtPct(upside)}
             </span>
           </Link>
         ))}

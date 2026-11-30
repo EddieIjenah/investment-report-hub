@@ -14,6 +14,18 @@ function CompareIcon() {
   );
 }
 
+function RankingIcon() {
+  return (
+    <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 21h8" />
+      <path d="M12 17v4" />
+      <path d="M7 4h10v5a5 5 0 0 1-10 0V4z" />
+      <path d="M7 6H4.5A1.5 1.5 0 0 0 3 7.5C3 9.4 4.6 11 6.5 11H7" />
+      <path d="M17 6h2.5A1.5 1.5 0 0 1 21 7.5C21 9.4 19.4 11 17.5 11H17" />
+    </svg>
+  );
+}
+
 function GuideIcon() {
   return (
     <svg className="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -57,6 +69,16 @@ export default function SiteHeader() {
           >
             <CompareIcon />
             <span className="nav-text">2社比較</span>
+          </Link>
+          <Link
+            href="/ranking"
+            className={`nav-link${pathname === "/ranking" ? " active" : ""}`}
+            onClick={() => setOpen(false)}
+            aria-label="ランキング"
+            title="ランキング"
+          >
+            <RankingIcon />
+            <span className="nav-text">ランキング</span>
           </Link>
           <Link
             href="/guide"
@@ -103,6 +125,10 @@ export default function SiteHeader() {
           <Link href="/compare" className="company-panel-item" onClick={() => setOpen(false)}>
             <span className="company-panel-name">2社比較</span>
             <span className="score-chip">指標・スコア・セグメント</span>
+          </Link>
+          <Link href="/ranking" className="company-panel-item" onClick={() => setOpen(false)}>
+            <span className="company-panel-name">ランキング</span>
+            <span className="score-chip">総合点・アナリスト予想</span>
           </Link>
           <Link href="/guide" className="company-panel-item" onClick={() => setOpen(false)}>
             <span className="company-panel-name">指標の見方</span>

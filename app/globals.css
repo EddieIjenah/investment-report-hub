@@ -343,6 +343,35 @@ a {
 }
 
 /* ===== ranking ===== */
+.ranking-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.ranking-tab {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ranking-tab.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .rank-num {
   font-size: 17px;
   font-weight: 800;
